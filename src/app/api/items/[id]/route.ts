@@ -11,15 +11,21 @@ export async function PATCH(request: Request, { params }: RouteContext) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues }, { status: 400 });
   }
-  const { completed, ...fields } = parsed.data;
+  const { completed, onList, ...fields } = parsed.data;
+  const listStateChange =
+    onList === undefined
+      ? completed === undefined
+        ? {}
+        : { completed, completedAt: completed ? new Date() : null }
+      : {
+          onList,
+          listedAt: onList ? new Date() : null,
+          completed: false,
+          completedAt: null,
+        };
   const item = await prisma.item.update({
     where: { id },
-    data: {
-      ...fields,
-      ...(completed === undefined
-        ? {}
-        : { completed, completedAt: completed ? new Date() : null }),
-    },
+    data: { ...fields, ...listStateChange },
   });
   return NextResponse.json(serializeItem(item));
 }

@@ -8,5 +8,8 @@ export function serializeItem(item: Item): GroceryItem {
     quantity: item.quantity === null ? null : Number(item.quantity),
     unit: item.unit,
     completed: item.completed,
+    completedAt: item.completedAt?.toISOString() ?? null,
+    onList: item.onList,
+    listedAt: item.listedAt?.toISOString() ?? null,
   };
 }

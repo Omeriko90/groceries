@@ -19,6 +19,8 @@ model Item {
   unit        Unit      @default(COUNT)
   completed   Boolean   @default(false)
   completedAt DateTime?
+  onList      Boolean   @default(true)
+  listedAt    DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 }
