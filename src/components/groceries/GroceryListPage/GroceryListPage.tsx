@@ -20,7 +20,7 @@ export function GroceryListPage() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-4 p-4 pb-10">
       <header className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Groceries</h1>
+        <h1 className="text-2xl font-semibold">רשימת קניות</h1>
         <ModeToggle mode={mode} onModeChange={setMode} />
       </header>
 
@@ -32,12 +32,12 @@ export function GroceryListPage() {
       )}
 
       {itemsQuery.isLoading ? (
-        <p className="py-10 text-center text-muted">Loading…</p>
+        <p className="py-10 text-center text-muted">טוען…</p>
       ) : items.length === 0 ? (
         <p className="py-10 text-center text-muted">
           {mode === Mode.Edit
-            ? "No items yet — add your first one above."
-            : "The list is empty. Switch to Edit to add items."}
+            ? "אין פריטים עדיין — הוסיפו את הראשון למעלה."
+            : "הרשימה ריקה. עברו למצב עריכה כדי להוסיף פריטים."}
         </p>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -70,7 +70,7 @@ export function GroceryListPage() {
           onClick={() => resetMarks.mutate()}
           disabled={resetMarks.isPending}
         >
-          Reset {completedCount} marked {completedCount === 1 ? "item" : "items"}
+          איפוס סימונים ({completedCount})
         </Button>
       )}
     </main>

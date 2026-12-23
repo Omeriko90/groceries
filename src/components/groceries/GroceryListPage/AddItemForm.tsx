@@ -7,5 +7,5 @@ type AddItemFormProps = {
 };
 
 export function AddItemForm({ onAdd, isPending }: AddItemFormProps) {
-  return <ItemForm submitLabel="Add" onSubmit={onAdd} isPending={isPending} resetOnSubmit />;
+  return <ItemForm submitLabel="הוספה" onSubmit={onAdd} isPending={isPending} resetOnSubmit />;
 }

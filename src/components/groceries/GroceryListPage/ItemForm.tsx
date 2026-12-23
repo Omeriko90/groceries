@@ -45,9 +45,9 @@ export function ItemForm({
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(handleSubmit)}
-        className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-3"
+        className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-3 shadow-xs"
       >
-        <TextField name="name" placeholder="Item name" dir="auto" wrapperClassName="flex-1" />
+        <TextField name="name" placeholder="שם המוצר" wrapperClassName="flex-1" />
         <div className="flex items-start gap-2">
           <TextField
             name="quantity"
@@ -55,21 +55,21 @@ export function ItemForm({
             inputMode="decimal"
             step="any"
             min="0"
-            placeholder="Qty"
+            placeholder="כמות"
             wrapperClassName="w-20"
           />
           <SegmentedField
             name="unit"
             options={[
-              { label: "pcs", value: Unit.Count },
-              { label: "kg", value: Unit.Kg },
+              { label: "יח׳", value: Unit.Count },
+              { label: "ק״ג", value: Unit.Kg },
             ]}
             className="w-32"
           />
           <div className="ms-auto flex gap-2">
             {onCancel && (
               <Button variant="ghost" onClick={onCancel}>
-                Cancel
+                ביטול
               </Button>
             )}
             <Button type="submit" disabled={isPending}>

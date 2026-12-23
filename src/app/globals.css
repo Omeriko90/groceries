@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf6ef;
-  --foreground: #46413a;
+  --background: #f8f8f6;
+  --foreground: #343a46;
   --surface: #ffffff;
-  --border: #eee5d8;
-  --muted: #a39a8c;
-  --primary: #9fdfbf;
-  --primary-foreground: #1e5b40;
-  --accent: #fdf0e0;
-  --danger: #e2726a;
+  --border: #ecece9;
+  --muted: #9297a1;
+  --primary: #a9bfe2;
+  --primary-foreground: #343a46;
+  --accent: #efecf8;
+  --lavender: #c9bceb;
+  --peach: #f3c9b8;
+  --sage: #d6e6d9;
+  --sage-foreground: #4e6e58;
+  --butter: #f4e5b5;
+  --success: #e9f0ea;
+  --danger: #d98b80;
 }
 
 @theme inline {
@@ -21,27 +27,18 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --color-sage: var(--sage);
+  --color-sage-foreground: var(--sage-foreground);
+  --color-butter: var(--butter);
+  --color-success: var(--success);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #262320;
-    --foreground: #ece7df;
-    --surface: #2f2b27;
-    --border: #3e3931;
-    --muted: #a79d8e;
-    --primary: #8ed2b0;
-    --primary-foreground: #163d2c;
-    --accent: #3a342b;
-    --danger: #ea9088;
-  }
+  --font-sans: var(--font-rubik);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-rubik), system-ui, sans-serif;
 }

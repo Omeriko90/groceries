@@ -16,16 +16,18 @@ export function ShopItemRow({ item, onToggle }: ShopItemRowProps) {
         type="button"
         onClick={onToggle}
         className={cn(
-          "flex w-full items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 text-start transition-opacity active:bg-accent",
-          item.completed && "opacity-55"
+          "flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start shadow-xs transition-colors",
+          item.completed
+            ? "border-sage bg-success"
+            : "border-border bg-surface active:bg-accent"
         )}
       >
         <span
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
             item.completed
-              ? "border-primary bg-primary text-primary-foreground"
-              : "border-border"
+              ? "border-sage bg-sage text-sage-foreground"
+              : "border-border bg-surface"
           )}
         >
           {item.completed && (
@@ -42,7 +44,10 @@ export function ShopItemRow({ item, onToggle }: ShopItemRowProps) {
         </span>
         <span
           dir="auto"
-          className={cn("flex-1 text-base font-medium", item.completed && "line-through")}
+          className={cn(
+            "flex-1 text-base font-medium",
+            item.completed && "text-muted line-through"
+          )}
         >
           {item.name}
         </span>

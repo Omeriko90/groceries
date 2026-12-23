@@ -25,7 +25,7 @@ export function EditItemRow({ item, onSave, onDelete, isSaving }: EditItemRowPro
       <li>
         <ItemForm
           defaultValues={{ name: item.name, quantity: item.quantity, unit: item.unit }}
-          submitLabel="Save"
+          submitLabel="שמירה"
           onSubmit={handleSave}
           onCancel={() => setIsEditing(false)}
           isPending={isSaving}
@@ -37,12 +37,12 @@ export function EditItemRow({ item, onSave, onDelete, isSaving }: EditItemRowPro
   const quantityLabel = formatQuantity(item);
 
   return (
-    <li className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1 ps-4 pe-1">
+    <li className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1 ps-4 pe-1 shadow-xs">
       <span dir="auto" className="flex-1 truncate text-base font-medium">
         {item.name}
       </span>
       {quantityLabel && <span className="text-sm text-muted">{quantityLabel}</span>}
-      <Button variant="ghost" size="icon" aria-label="Edit item" onClick={() => setIsEditing(true)}>
+      <Button variant="ghost" size="icon" aria-label="עריכת פריט" onClick={() => setIsEditing(true)}>
         <svg viewBox="0 0 20 20" fill="none" className="size-4.5" aria-hidden>
           <path
             d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z"
@@ -53,7 +53,7 @@ export function EditItemRow({ item, onSave, onDelete, isSaving }: EditItemRowPro
           />
         </svg>
       </Button>
-      <Button variant="danger" size="icon" aria-label="Delete item" onClick={onDelete}>
+      <Button variant="danger" size="icon" aria-label="מחיקת פריט" onClick={onDelete}>
         <svg viewBox="0 0 20 20" fill="none" className="size-4.5" aria-hidden>
           <path
             d="M4 6h12M8 6V4h4v2m-6.5 0l.7 10h7.6l.7-10"

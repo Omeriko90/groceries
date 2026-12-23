@@ -7,8 +7,8 @@ type ModeToggleProps = {
 };
 
 const modeOptions = [
-  { label: "Shop", value: Mode.Shop },
-  { label: "Edit", value: Mode.Edit },
+  { label: "קנייה", value: Mode.Shop },
+  { label: "עריכה", value: Mode.Edit },
 ];
 
 export function ModeToggle({ mode, onModeChange }: ModeToggleProps) {
